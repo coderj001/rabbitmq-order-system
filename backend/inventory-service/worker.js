@@ -29,14 +29,20 @@ async function connectRabbitMQ() {
             console.log(`📦 Checking inventory for order: ${orderData.orderId}`);
 
             // Simulate inventory check (1-3 seconds)
-            await new Promise(resolve => setTimeout(resolve, Math.random() * 2000 + 1000));
+            await new Promise(resolve => setTimeout(resolve, Math.random() * 9000 + 1000));
 
             // Check if payment was processed first
             const order = await Order.findOne({ orderId: orderData.orderId });
             
-            if (order && order.paymentStatus === 'paid') {
-              // Simulate 95% inventory availability
-              const available = Math.random() > 0.05;
+            if (!order) {
+              console.log(`⏳ Order not found yet: ${orderData.orderId}`);
+              setTimeout(() => channel.nack(msg, false, true), 2000);
+              return;
+            }
+            
+            if (order.paymentStatus === 'paid') {
+              // Simulate 75% inventory availability
+              const available = Math.random() > 0.25;
 
               if (available) {
                 await Order.updateOne(

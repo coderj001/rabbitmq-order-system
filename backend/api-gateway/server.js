@@ -58,7 +58,9 @@ app.post('/api/orders', async (req, res) => {
       customerName,
       items,
       totalAmount,
-      status: 'pending'
+      status: 'pending',
+      paymentStatus: 'pending',
+      inventoryStatus: 'pending'
     });
 
     await order.save();

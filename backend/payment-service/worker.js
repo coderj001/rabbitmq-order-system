@@ -38,7 +38,7 @@ async function connectRabbitMQ() {
             await new Promise(resolve => setTimeout(resolve, Math.random() * 3000 + 2000));
 
             // Simulate 90% success rate
-            const success = Math.random() > 0.1;
+            const success = Math.random() > 0.5;
 
             if (success) {
               // Update order status
